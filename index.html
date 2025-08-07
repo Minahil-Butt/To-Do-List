@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do-List</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          to right,
+          #ffd6ec 0%,
+          #f3c8ff 20%,
+          #e1d6ff 40%,
+          #d8f1ff 50%,
+          #e1d6ff 60%,
+          #f3c8ff 80%,
+          #ffd6ec 100%
+        );
+      }
+
+      /* Bubble Container */
+      .container {
+        background: rgba(252, 252, 252, 0.25);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 30px;
+        padding: 2rem 3rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        width: 200%;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* Heading */
+      .content h2 {
+        color: #b66afd;
+        margin-bottom: 1.2rem;
+        font-size: 1.8rem;
+      }
+      .inputtask {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        margin-bottom: 1.5rem;
+      }
+      /* Input + Button */
+      .content input[type="text"] {
+        padding: 0.6rem 1rem;
+        width: 100%;
+        border: none;
+        border-radius: 25px;
+        background: rgba(250, 234, 255, 0.6);
+        outline: none;
+        font-size: 1rem;
+        flex: 1;
+        min-height: 42px;
+        color: #4b4b4b;
+      }
+
+      .content button {
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 14px;
+        background-color: #f9b5d0;
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        height: 42px;
+      }
+
+      .content button:hover {
+        background-color: #f58fb8;
+      }
+
+      /* List section styled like inputtask */
+      .list {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 1rem;
+      }
+
+      /* Task list ul settings */
+      .tasks ul,
+      .list ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      /* Individual list items */
+      .tasks li,
+      .list li {
+        padding: 0.8rem 1rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        color: #4b4b4b;
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        transition: background 0.3s ease;
+      }
+      .list li span {
+        flex: 1;
+        text-align: left;
+      }
+
+      /* Hover transparency effect */
+      .tasks li:hover,
+      .list li:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      /* Pastel underline */
+      .tasks li::after,
+      .list li::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 5%;
+        width: 90%;
+        height: 4px;
+        border-radius: 5px;
+        background: linear-gradient(to right, #ffd6ec, #f3c8ff, #d8f1ff);
+        opacity: 0.8;
+      }
+
+      /* Buttons inside list items */
+      .list li button {
+        padding: 0.4rem 0.8rem;
+        margin: 0.1rem;
+        border: none;
+        border-radius: 12px;
+        background-color: #f9b5d0;
+        color: white;
+        font-weight: 600;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        min-width: 50px;
+      }
+
+      .list li button:hover {
+        background-color: #f58fb8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="content">
+        <h2>To-Do-List</h2>
+        <div class="inputtask">
+          <input type="text" id="taskInput" placeholder="Enter new task" />
+          <button id="addbtn">Add Task</button>
+        </div>
+        <div class="list">
+          <ul id="listitem"></ul>
+        </div>
+      </div>
+    </div>
+    <!--
+           window.onload — What Is It?
+       window.onload is an event handler in JavaScript that runs after the entire web page is fully loaded, including:
+       1-All HTML content
+       2-Images
+       3-CSS styles
+       4-Scripts
+            Why Use It?
+       Because sometimes, your JavaScript tries to run before elements (like buttons or inputs) exist in the DOM — especially if the <script> is placed in the <head>.
+       Using window.onload ensures that everything is ready before your code starts running.
+    -->
+    <script>
+      window.onload = function () {
+        const input = document.querySelector(".inputtask #taskInput");
+        const addtask = document.querySelector(".inputtask #addbtn");
+        const list = document.querySelector(".list #listitem");
+        let locallist = [];
+
+        // Load existing tasks
+        if (localStorage.getItem("setlist") !== null) {
+          locallist = JSON.parse(localStorage.getItem("setlist"));
+          locallist.forEach(function (task, index) {
+            createTaskElement(task, index);
+          });
+        }
+
+        addtask.addEventListener("click", function () {
+          if (input.value.trim() !== "") {
+            const task = input.value.trim();
+            locallist.push(task);
+            localStorage.setItem("setlist", JSON.stringify(locallist));
+            createTaskElement(task, locallist.length - 1);
+            input.value = "";
+          }
+        });
+
+        function createTaskElement(taskText, index) {
+          let li = document.createElement("li");
+
+          // Task text inside a span
+          let span = document.createElement("span");
+          span.textContent = taskText;
+          li.appendChild(span);
+
+          // Done Button
+          let done = document.createElement("button");
+          done.textContent = "Done";
+          done.addEventListener("click", function () {
+            span.style.textDecoration = "line-through";
+          });
+
+          // Delete Button
+          let del = document.createElement("button");
+          del.textContent = "Del";
+          del.addEventListener("click", function () {
+            li.remove();
+            locallist.splice(index, 1);
+            localStorage.setItem("setlist", JSON.stringify(locallist));
+            refreshList();
+          });
+
+          // Inline Edit Button
+          let edit = document.createElement("button");
+          edit.textContent = "Edit";
+          edit.addEventListener("click", function () {
+            // Replace span with input
+            const editInput = document.createElement("input");
+            editInput.type = "text";
+            editInput.value = span.textContent;
+            li.replaceChild(editInput, span);
+            editInput.focus();
+
+            // Save on blur or Enter key
+            const saveEdit = () => {
+              const updatedText = editInput.value.trim();
+              if (updatedText !== "") {
+                span.textContent = updatedText;
+                locallist[index] = updatedText;
+                localStorage.setItem("setlist", JSON.stringify(locallist));
+                li.replaceChild(span, editInput);
+              }
+            };
+
+            editInput.addEventListener("blur", saveEdit);
+            editInput.addEventListener("keydown", function (e) {
+              if (e.key === "Enter") {
+                saveEdit();
+              }
+            });
+          });
+
+          // Add buttons
+          li.appendChild(del);
+          li.appendChild(edit);
+          li.appendChild(done);
+
+          list.appendChild(li);
+        }
+
+        function refreshList() {
+          list.innerHTML = "";
+          locallist.forEach((task, idx) => {
+            createTaskElement(task, idx);
+          });
+        }
+      };
+    </script>
+  </body>
+</html>
